@@ -10,11 +10,14 @@ This project focuses on building a **real-world healthcare ML application**, cov
 - Deployment as an interactive web app
 
 ## 📊 Model Performance
-- **Accuracy:** XX%
-- **ROC-AUC:** X.XX
-- **Evaluation Metrics:** Recall, Confusion Matrix, Classification Report
+Measured on a held-out test set of 154 patients (20% of the data):
 
-> Threshold tuning was applied to prioritize recall for medical safety.
+- **Recall:** 83.3% (found 45 of the 54 patients with diabetes)
+- **ROC-AUC:** 0.813
+- **Accuracy:** 72.1%
+- **Precision:** 57.0% (34 of the 79 patients flagged did not have diabetes)
+
+> The decision threshold is 0.4 instead of the usual 0.5, to prioritize recall for medical safety. The model misses fewer real cases, but raises more false alarms.
 
 ## 🧠 Features Used
 - Pregnancies
@@ -44,7 +47,8 @@ The trained model is deployed using **Streamlit**, allowing users to:
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
+```
 
- ⚠️ Disclaimer
+## ⚠️ Disclaimer
 
 This project is for educational purposes only and should not be used as a medical diagnostic tool.
